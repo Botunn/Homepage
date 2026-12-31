@@ -14,7 +14,7 @@
 <body>
 	<div class="page{% if page.wide %} wide{% endif %}">
 		<nav><a href="/">Anders Theallder</a> {% if page.url contains '/blogg/' %}<a href="/blogg/">Blog</a>{% endif %}</nav>
-		{{ content }}
+		{% if page.url == "/about/" %}<div class="post">{{ content }}</div>{% else %}{{ content }}{% endif %}
 	</div>
 </body>
 </html>
