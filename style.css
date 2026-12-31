@@ -90,3 +90,33 @@ h1 {
 		font-size: 1rem;
 	}
 }
+
+/* Blog */
+.page {
+	max-width: 44rem;
+	margin: 0 auto;
+	padding: clamp(1.5rem, 5vw, 4rem);
+	overflow-wrap: break-word;
+}
+
+nav {
+	display: flex;
+	justify-content: space-between;
+	gap: 1rem;
+	margin-bottom: 4rem;
+	font-weight: 600;
+}
+
+.page a { color: inherit; }
+.page h1 { font-size: clamp(2.5rem, 8vw, 4rem); margin-bottom: 1rem; }
+.page time { display: block; font-size: 1rem; opacity: 0.65; }
+.posts { list-style: none; padding: 0; }
+.posts li { margin-top: 2rem; }
+.posts a { font-size: 1.5rem; font-weight: 600; }
+.post time { margin-bottom: 2.5rem; }
+.post :is(h2, h3) { margin-top: 2.5rem; line-height: 1.2; }
+.post :is(p, ul, ol, blockquote, pre, table) { margin-top: 1.25rem; }
+.post img { max-width: 100%; height: auto; margin-top: 1.25rem; }
+.post pre { overflow-x: auto; padding: 1rem; border: 1px solid var(--ink); font-size: 0.95rem; }
+.post blockquote { padding-left: 1rem; border-left: 3px solid var(--ink); }
+.post :is(th, td) { padding: 0.25rem 0.75rem 0.25rem 0; text-align: left; }

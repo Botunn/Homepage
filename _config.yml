@@ -1,0 +1,7 @@
+title: Anders Theallder
+timezone: Europe/Stockholm
+permalink: /blogg/:year/:month/:day/:title/
+exclude:
+  - publish.py
+  - publicera.cmd
+  - README.md
