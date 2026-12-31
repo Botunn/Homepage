@@ -1,9 +1,12 @@
-"""Publishes blog posts from the Obsidian folder to the website.
+"""Publishes the Obsidian notes in Projects\\Hemsida to the website.
 
-A note is published when its properties contain `publicera: true` and `datum: YYYY-MM-DD`.
-The file name is the title. Removing `publicera: true` unpublishes the post.
+    Blogg\\*.md  blog posts     (publicera: true, datum: YYYY-MM-DD)
+    Work\\*.md   projects       (publicera: true, thumbnail: image, kort, ordning, visa, länk)
+    About.md    the About page (publicera: true)
 
-    python publish.py             build the posts, commit and push (goes live)
+The file name is the title. Removing `publicera: true` unpublishes.
+
+    python publish.py             build the pages, commit and push (goes live)
     python publish.py --no-push   only build the files, to look at them first
 """
 import datetime, json, re, shutil, subprocess, sys, unicodedata
@@ -11,9 +14,13 @@ from pathlib import Path
 
 VAULT = Path(r"D:\Documents\Obsidian vaults\Projects")
 NOTES = VAULT / "Hemsida" / "Blogg"
+WORK = VAULT / "Hemsida" / "Work"
+ABOUT = VAULT / "Hemsida" / "About.md"
 REPO = Path(__file__).resolve().parent
 POSTS = REPO / "_posts"
-IMAGES = REPO / "assets" / "blog"
+IMAGES = REPO / "assets" / "notes"
+PROJECTS = REPO / "_projects"
+ABOUT_PAGE = REPO / "about" / "index.md"
 MARKER = "source: obsidian"
 IMAGE_TYPES = {".png", ".jpg", ".jpeg", ".gif", ".webp", ".svg"}
 
@@ -43,23 +50,86 @@ def find_image(name):
     return hits[0]
 
 
+def add_image(name, images):
+    if Path(name).suffix.lower() not in IMAGE_TYPES:
+        sys.exit(f"'{name}' is not an image. Embedded notes cannot be published.")
+    source = find_image(name)
+    target = slugify(source.stem) + source.suffix.lower()
+    if images.setdefault(target, source) != source:
+        sys.exit(f"Two images would both be called {target}. Rename one of them.")
+    return f"/assets/notes/{target}"
+
+
 def convert(body, images):
     body = re.sub(r"%%.*?%%", "", body, flags=re.S)  # Obsidian comments stay private
 
     def embed(match):
         name, _, extra = match[1].partition("|")
-        if Path(name).suffix.lower() not in IMAGE_TYPES:
-            sys.exit(f"'![[{name}]]' is not an image. Embedded notes cannot be published.")
-        source = find_image(name)
-        target = slugify(source.stem) + source.suffix.lower()
-        if images.setdefault(target, source) != source:
-            sys.exit(f"Two images would both be called {target}. Rename one of them.")
+        url = add_image(name, images)
         alt = "" if extra.isdigit() else extra
-        return f"![{alt}](/assets/blog/{target})"
+        return f"![{alt}]({url})"
 
     body = re.sub(r"!\[\[([^\]]+)\]\]", embed, body)
     # [[note]] and [[note|text]] point inside the vault, so keep only the text
     return re.sub(r"\[\[(?:[^\]|]*\|)?([^\]]+)\]\]", r"\1", body)
+
+
+def page(properties, body, images):
+    lines = "".join(f"{k}: {json.dumps(v, ensure_ascii=False)}\n" for k, v in properties.items())
+    content = convert(body, images).strip()
+    return f"---\n{lines}{MARKER}\n---\n{{% raw %}}\n{content}\n{{% endraw %}}\n"
+
+
+def published(note):
+    properties, body = read_note(note)
+    return properties.get("publicera", "").lower() == "true", properties, body
+
+
+def build_projects(images):
+    projects = {}
+    for note in sorted(WORK.glob("*.md")):
+        show, properties, body = published(note)
+        if not show:
+            continue
+        thumbnail = properties.get("thumbnail", "").strip("[]!")
+        if not thumbnail:
+            sys.exit(f"'{note.name}' needs  thumbnail: image-file-name")
+        link = properties.get("länk", "")
+        if link and not link.startswith(("https://", "http://", "/")):
+            sys.exit(f"'{note.name}': länk must start with https:// or /")
+        try:
+            order = int(properties.get("ordning") or 100)
+        except ValueError:
+            sys.exit(f"'{note.name}': ordning must be a number")
+        name = f"{slugify(note.stem)}.md"
+        if name in projects:
+            sys.exit(f"Two notes would both become {name}. Rename one of them.")
+        projects[name] = page({
+            "layout": "project", "title": note.stem, "order": order,
+            "summary": properties.get("kort", ""), "external": link,
+            "popup": properties.get("visa", "").lower() != "sida",
+            "thumbnail": add_image(thumbnail, images),
+        }, body, images)
+    return projects
+
+
+def build_about(images):
+    head = {"layout": "default", "title": "About"}
+    body = ""
+    if ABOUT.is_file():
+        show, _, text = published(ABOUT)
+        body = text if show else ""
+    return page(head, "# About\n\n" + body, images)
+
+
+def write_folder(folder, files):
+    """Writes the files and removes earlier ones made by this script."""
+    folder.mkdir(exist_ok=True)
+    for old in folder.glob("*.md"):
+        if old.name not in files and MARKER in old.read_text(encoding="utf-8"):
+            old.unlink()
+    for name, text in files.items():
+        (folder / name).write_text(text, encoding="utf-8", newline="\n")
 
 
 def build():
@@ -84,19 +154,19 @@ def build():
         if date > datetime.date.today():
             print(f"Note: '{note.stem}' is dated {date}. Run the script again on that day to show it.")
 
-    # Everything is checked, now write. Only posts made by this script are removed.
-    POSTS.mkdir(exist_ok=True)
-    for old in POSTS.glob("*.md"):
-        if old.name not in posts and MARKER in old.read_text(encoding="utf-8"):
-            old.unlink()
-    for name, text in posts.items():
-        (POSTS / name).write_text(text, encoding="utf-8", newline="\n")
+    projects = build_projects(images)
+    about = build_about(images)
+
+    # Everything is checked, now write.
+    write_folder(POSTS, posts)
+    write_folder(PROJECTS, projects)
+    ABOUT_PAGE.write_text(about, encoding="utf-8", newline="\n")
     if IMAGES.exists():
         shutil.rmtree(IMAGES)  # the folder is owned by this script
     for name, source in images.items():
         IMAGES.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(source, IMAGES / name)
-    print(f"{len(posts)} post(s), {len(images)} image(s).")
+    print(f"{len(posts)} post(s), {len(projects)} project(s), {len(images)} image(s).")
 
 
 def git(*args):
@@ -105,11 +175,11 @@ def git(*args):
 
 
 def push():
-    paths = [p for p in ("_posts", "assets/blog")
+    paths = [p for p in ("_posts", "_projects", "about/index.md", "assets/notes")
              if git("ls-files", "--", p) or git("status", "--porcelain", "--", p)]
     if paths and git("status", "--porcelain", "--", *paths):
         git("add", "-A", "--", *paths)
-        git("commit", "-m", "Update blog posts", "--", *paths)
+        git("commit", "-m", "Update content from Obsidian", "--", *paths)
     git("push")
     print("Pushed. The site usually updates within a few minutes.")
 

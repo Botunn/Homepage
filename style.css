@@ -120,3 +120,18 @@ nav {
 .post pre { overflow-x: auto; padding: 1rem; border: 1px solid var(--ink); font-size: 0.95rem; }
 .post blockquote { padding-left: 1rem; border-left: 3px solid var(--ink); }
 .post :is(th, td) { padding: 0.25rem 0.75rem 0.25rem 0; text-align: left; }
+
+/* Work */
+.page.wide { max-width: 75rem; }
+.projects { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; margin-top: 2rem; padding: 0; list-style: none; }
+.projects a { display: block; text-decoration: none; }
+.projects a img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; margin-bottom: 0.75rem; }
+.projects strong, .projects span { display: block; }
+.projects span { font-size: 1rem; }
+dialog { width: min(44rem, 92vw); max-height: 90vh; margin: auto; padding: 2rem; background: var(--paper); color: var(--ink); border: 2px solid var(--ink); }
+dialog::backdrop { background: rgb(0 0 0 / 0.6); }
+dialog form { text-align: right; }
+dialog button { font: inherit; font-size: 1rem; padding: 0.25rem 1rem; background: var(--ink); color: var(--paper); border: 0; cursor: pointer; }
+
+@media (max-width: 60rem) { .projects { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 36rem) { .projects { grid-template-columns: minmax(0, 1fr); } }

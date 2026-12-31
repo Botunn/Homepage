@@ -5,3 +5,7 @@ exclude:
   - publish.py
   - publicera.cmd
   - README.md
+collections:
+  projects:
+    output: true
+    permalink: /work/:name/

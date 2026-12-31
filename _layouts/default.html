@@ -12,7 +12,7 @@
 	<link rel="stylesheet" href="/style.css">
 </head>
 <body>
-	<div class="page">
+	<div class="page{% if page.wide %} wide{% endif %}">
 		<nav><a href="/">Anders Theallder</a> {% if page.url contains '/blogg/' %}<a href="/blogg/">Blog</a>{% endif %}</nav>
 		{{ content }}
 	</div>
