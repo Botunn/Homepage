@@ -1,0 +1,1 @@
+{% if include.project.role or include.project.studio %}{% if include.project.role != "" %}<span class="role">{{ include.project.role | escape }}</span>{% endif %}{% if include.project.studio != "" %}<span class="studio">{{ include.project.studio | escape }}</span>{% endif %}{% endif %}

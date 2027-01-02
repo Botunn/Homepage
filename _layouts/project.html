@@ -1,11 +1,27 @@
 ---
 layout: default
 ---
-<article class="post">
-	<p><a href="/work/">← Work</a></p>
-	<h1>{{ page.title | escape }}</h1>
-	<p>{{ page.summary | escape }}</p>
-	<img src="{{ page.thumbnail }}" alt="">
-	{{ content }}
-	{% if page.external != "" %}<p><a href="{{ page.external | escape }}">Visit project</a></p>{% endif %}
+{% comment %}
+	Images go in the left column and text in the right, whatever order the note has them in.
+	An image on its own line in Obsidian becomes <p><img ...></p>.
+{% endcomment %}
+{% assign blocks = content | split: "<p><img" %}{% assign text = blocks | first %}{% assign images = "" %}
+{% for block in blocks offset: 1 %}
+	{% assign image = block | split: "</p>" | first %}{% assign close = image | append: "</p>" %}{% assign rest = block | remove_first: close %}
+	{% assign images = images | append: "<p><img" | append: close %}{% assign text = text | append: rest %}
+{% endfor %}
+<article>
+	<a class="button back" href="/work/">← Back</a>
+	<header class="page-title">
+		<h1>{{ page.title | escape }}</h1>
+		<p class="details">{% include details.html project=page %}</p>
+	</header>
+	<div class="split">
+		<div class="prose">
+			{% if page.summary != "" %}<p class="lead">{{ page.summary | escape }}</p>{% endif %}
+			{{ text }}
+			{% if page.external != "" %}<p><a class="button" href="{{ page.external | escape }}">Visit project</a></p>{% endif %}
+		</div>
+		<div class="images"><img src="{{ page.thumbnail }}" alt="">{{ images }}</div>
+	</div>
 </article>

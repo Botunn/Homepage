@@ -1,7 +1,7 @@
 """Publishes the Obsidian notes in Projects\\Hemsida to the website.
 
     Blogg\\*.md  blog posts     (publicera: true, datum: YYYY-MM-DD)
-    Work\\*.md   projects       (publicera: true, thumbnail: image, kort, ordning, visa, länk)
+    Work\\*.md   projects       (publicera: true, thumbnail: image, kort, roll, studio, ordning, visa, länk)
     About.md    the About page (publicera: true)
 
 The file name is the title. Removing `publicera: true` unpublishes.
@@ -106,7 +106,8 @@ def build_projects(images):
             sys.exit(f"Two notes would both become {name}. Rename one of them.")
         projects[name] = page({
             "layout": "project", "title": note.stem, "order": order,
-            "summary": properties.get("kort", ""), "external": link,
+            "summary": properties.get("kort", ""), "role": properties.get("roll", ""),
+            "studio": properties.get("studio", ""), "external": link,
             "popup": properties.get("visa", "").lower() != "sida",
             "thumbnail": add_image(thumbnail, images),
         }, body, images)

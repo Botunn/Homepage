@@ -1,0 +1,7 @@
+{% comment %} publish.py writes the About text with its own h1. The title is shown across the page instead. {% endcomment %}
+<header class="page-title"><h1>About me</h1></header>
+<div class="split split-about">
+	<img class="portrait" src="/self.webp" alt="Line-drawn portrait of Anders, with glasses and swept-back hair" width="512" height="512">
+	<div class="prose about">{{ content | split: "</h1>" | last }}</div>
+</div>
+{% include contact.html %}

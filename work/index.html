@@ -1,44 +1,6 @@
 ---
 layout: default
 title: Work
-wide: true
 ---
-<h1>Work</h1>
-{% assign projects = site.projects | sort: "order" %}
-<ul class="projects">
-{% for project in projects %}
-	<li>
-		<a href="{% if project.external != "" %}{{ project.external | escape }}{% else %}{{ project.url }}{% endif %}"{% if project.popup and project.external == "" %} data-popup="popup-{{ forloop.index }}"{% endif %}>
-			<img src="{{ project.thumbnail }}" alt="">
-			<strong>{{ project.title | escape }}</strong>
-			<span>{{ project.summary | escape }}</span>
-		</a>
-		{% if project.popup and project.external == "" %}
-		<dialog id="popup-{{ forloop.index }}" class="post" aria-label="{{ project.title | escape }}">
-			<form method="dialog"><button>Close</button></form>
-			<h2>{{ project.title | escape }}</h2>
-			<img src="{{ project.thumbnail }}" alt="">
-			{{ project.content }}
-		</dialog>
-		{% endif %}
-	</li>
-{% else %}
-	<li>No projects yet.</li>
-{% endfor %}
-</ul>
-<script>
-	// Without JavaScript the thumbnail links simply open the project's own page.
-	document.querySelectorAll('[data-popup]').forEach(link => {
-		const dialog = document.getElementById(link.dataset.popup);
-		link.addEventListener('click', event => {
-			if (event.ctrlKey || event.metaKey || event.shiftKey) return;
-			event.preventDefault();
-			dialog.showModal();
-		});
-		// A click on the dimmed background closes the popup.
-		dialog.addEventListener('mousedown', event => {
-			const box = dialog.getBoundingClientRect();
-			if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) dialog.close();
-		});
-	});
-</script>
+<header class="page-title"><h1>Some examples of my work</h1></header>
+{% include projects.html %}

@@ -2,11 +2,11 @@
 layout: default
 title: Blog
 ---
-<h1>Blog</h1>
-<ul class="posts">
+<header class="page-title"><h1>Blog</h1></header>
+<ul class="post-list narrow">
 {% for post in site.posts %}
 	<li>
-		<time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%-d %B %Y" }}</time>
+		<time class="meta" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%-d %B %Y" }}</time>
 		<a href="{{ post.url }}">{{ post.title | escape }}</a>
 	</li>
 {% else %}
