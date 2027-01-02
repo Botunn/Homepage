@@ -10,6 +10,7 @@ collections:
     output: true
     permalink: /work/:name/
 description: Anders Theallder is a Swedish designer and artist, currently working with UI, UX and graphic design at Avalanche Studios.
+header_name: Anders Bo Theallder
 tagline: Designer & Artist
 # The menu on every page. "section" marks the item as current on all pages under that address.
 menu:
