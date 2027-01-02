@@ -6,26 +6,30 @@
 	<title>{% if page.url == "/" %}{{ site.title }} – {{ page.title | escape }}{% else %}{{ page.title | escape }} – {{ site.title }}{% endif %}</title>
 	<meta name="description" content="{{ page.summary | default: site.description | escape }}">
 	{% if page.hidden %}<meta name="robots" content="noindex">{% endif %}
-	<meta name="theme-color" content="#fef6ec">
+	<meta name="theme-color" content="#fffdf0">
 	<link rel="icon" href="/self.webp" type="image/webp">
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap">
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=League+Spartan:wght@400;700;900&display=swap">
 	<link rel="stylesheet" href="/style.css">
 </head>
 <body>
 	<a class="skip-link" href="#content">Skip to content</a>
 	<header class="site-header">
-		{% unless page.url == "/" %}<a class="site-name" href="/">{{ site.title }}</a>{% endunless %}
+		<a class="wordmark" href="/"><strong>{{ site.title | replace: " ", " <br>" }}</strong><span>{{ site.tagline | escape }}</span></a>
 		<nav aria-label="Main">
-			{% for item in site.menu %}<a href="{{ item.url }}"{% if page.url == item.url %} aria-current="page"{% elsif page.url contains item.url %} aria-current="true"{% endif %}>{{ item.title }}</a>
+			{% for item in site.menu %}<a class="button" href="{{ item.url }}"{% if page.url == item.url %} aria-current="page"{% elsif item.section and page.url contains item.section %} aria-current="true"{% endif %}>{{ item.title }}</a>
 			{% endfor %}
 		</nav>
 	</header>
-	<main id="content" class="{% if page.url == "/" %}hero{% elsif page.wide %}page page-wide{% else %}page{% endif %}">
-		{% if page.url == "/about/" %}<div class="prose about">{{ content }}</div>{% else %}{{ content }}{% endif %}
+	<main id="content">
+		{% if page.url == "/about/" %}{% include about.html %}{% else %}{{ content }}{% endif %}
 	</main>
-	{% unless page.url == "/" %}<footer class="site-footer">{% include email.html %}</footer>{% endunless %}
+	<footer class="site-footer">
+		<span>© {{ site.time | date: "%Y" }} {{ site.title }}</span>
+		<a href="/blogg/">Blog</a>
+		{% include email.html %}
+	</footer>
 	<script>
 		document.querySelectorAll('[data-email]').forEach(text => {
 			const address = text.textContent.replace(' (at) ', '@');

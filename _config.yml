@@ -10,8 +10,11 @@ collections:
     output: true
     permalink: /work/:name/
 description: Anders Theallder is a Swedish designer and artist, currently working with UI, UX and graphic design at Avalanche Studios.
-# The menu on every page. Add a line here to add a page to it.
+tagline: Designer & Artist
+# The menu on every page. "section" marks the item as current on all pages under that address.
 menu:
-  - { title: Work, url: /work/ }
-  - { title: About, url: /about/ }
-  - { title: Blog, url: /blogg/ }
+  - { title: Work, url: /, section: /work/ }
+  - { title: About, url: /about/, section: /about/ }
+  - { title: Contact, url: "/about/#contact" }
+# Shown next to the email address, for example  - { title: Bluesky, url: "https://..." }
+social: []

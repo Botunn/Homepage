@@ -1,0 +1,41 @@
+{% assign projects = site.projects | sort: "order" %}
+<ul class="card-grid">
+{% for project in projects %}
+	<li>
+		<a class="card" href="{% if project.external != "" %}{{ project.external | escape }}{% else %}{{ project.url }}{% endif %}"{% if project.popup and project.external == "" %} data-popup="popup-{{ forloop.index }}"{% endif %}>
+			<img src="{{ project.thumbnail }}" alt="">
+			<span class="card-text">
+				<strong>{{ project.title | escape }}</strong>
+				{% capture details %}{% include details.html project=project %}{% endcapture %}{% assign details = details | strip %}{% if details != "" %}{{ details }}{% else %}<span class="role">{{ project.summary | escape }}</span>{% endif %}
+			</span>
+		</a>
+		{% if project.popup and project.external == "" %}
+		<dialog id="popup-{{ forloop.index }}" class="prose" aria-label="{{ project.title | escape }}">
+			<form method="dialog"><button class="button">Close</button></form>
+			<h2>{{ project.title | escape }}</h2>
+			<p class="details">{% include details.html project=project %}</p>
+			<img src="{{ project.thumbnail }}" alt="">
+			{{ project.content }}
+		</dialog>
+		{% endif %}
+	</li>
+{% else %}
+	<li>No projects yet.</li>
+{% endfor %}
+</ul>
+<script>
+	// Without JavaScript the cards simply open the project's own page.
+	document.querySelectorAll('[data-popup]').forEach(link => {
+		const dialog = document.getElementById(link.dataset.popup);
+		link.addEventListener('click', event => {
+			if (event.ctrlKey || event.metaKey || event.shiftKey) return;
+			event.preventDefault();
+			dialog.showModal();
+		});
+		// A click on the dimmed background closes the popup.
+		dialog.addEventListener('mousedown', event => {
+			const box = dialog.getBoundingClientRect();
+			if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) dialog.close();
+		});
+	});
+</script>
