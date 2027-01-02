@@ -1,34 +1,10 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-	<meta charset="utf-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<title>Anders Theallder – Designer and artist</title>
-	<meta name="description" content="Anders Theallder is a Swedish designer and artist, currently working with UI, UX and graphic design at Avalanche Studios.">
-	<meta name="theme-color" content="#fef6ec">
-	<link rel="icon" href="self.webp" type="image/webp">
-	<link rel="preconnect" href="https://fonts.googleapis.com">
-	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap">
-	<link rel="stylesheet" href="style.css">
-</head>
-<body>
-	<main>
-		<img class="portrait" src="self.webp" alt="Line-drawn portrait of Anders, with glasses and swept-back hair" width="512" height="512">
-		<div class="intro">
-			<h1>Anders Theallder</h1>
-			<p>Hello! I’m Anders, a Swedish designer and artist. Currently working with UI, UX and graphic design at Avalanche Studios.</p>
-			<!-- The script below turns this into a mail link, so the address is not in the page source for spam bots. -->
-			<p class="contact"><span id="email">anderstheallder (at) gmail.com</span></p>
-		</div>
-	</main>
-	<script>
-		const text = document.getElementById('email');
-		const address = text.textContent.replace(' (at) ', '@');
-		const link = document.createElement('a');
-		link.href = 'mailto:' + address;
-		link.textContent = address;
-		text.replaceWith(link);
-	</script>
-</body>
-</html>
+---
+layout: default
+title: Designer and artist
+---
+<img class="portrait" src="/self.webp" alt="Line-drawn portrait of Anders, with glasses and swept-back hair" width="512" height="512">
+<div class="intro">
+	<h1>Anders Theallder</h1>
+	<p>Hello! I’m Anders, a Swedish designer and artist. Currently working with UI, UX and graphic design at Avalanche Studios.</p>
+	<p>{% include email.html class="button" %}</p>
+</div>

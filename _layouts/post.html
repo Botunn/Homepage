@@ -1,8 +1,8 @@
 ---
 layout: default
 ---
-<article class="post">
+<article class="prose">
 	<h1>{{ page.title | escape }}</h1>
-	<time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%-d %B %Y" }}</time>
+	<time class="meta" datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%-d %B %Y" }}</time>
 	{{ content }}
 </article>

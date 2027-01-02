@@ -1,11 +1,11 @@
 ---
 layout: default
 ---
-<article class="post">
-	<p><a href="/work/">← Work</a></p>
+<article class="prose">
+	<a class="back-link" href="/work/">← Work</a>
 	<h1>{{ page.title | escape }}</h1>
-	<p>{{ page.summary | escape }}</p>
+	<p class="lead">{{ page.summary | escape }}</p>
 	<img src="{{ page.thumbnail }}" alt="">
 	{{ content }}
-	{% if page.external != "" %}<p><a href="{{ page.external | escape }}">Visit project</a></p>{% endif %}
+	{% if page.external != "" %}<p><a class="button" href="{{ page.external | escape }}">Visit project</a></p>{% endif %}
 </article>

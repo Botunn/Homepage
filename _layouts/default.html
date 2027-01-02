@@ -3,7 +3,9 @@
 <head>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<title>{{ page.title | escape }} – {{ site.title }}</title>
+	<title>{% if page.url == "/" %}{{ site.title }} – {{ page.title | escape }}{% else %}{{ page.title | escape }} – {{ site.title }}{% endif %}</title>
+	<meta name="description" content="{{ page.summary | default: site.description | escape }}">
+	{% if page.hidden %}<meta name="robots" content="noindex">{% endif %}
 	<meta name="theme-color" content="#fef6ec">
 	<link rel="icon" href="/self.webp" type="image/webp">
 	<link rel="preconnect" href="https://fonts.googleapis.com">
@@ -12,9 +14,27 @@
 	<link rel="stylesheet" href="/style.css">
 </head>
 <body>
-	<div class="page{% if page.wide %} wide{% endif %}">
-		<nav><a href="/">Anders Theallder</a> {% if page.url contains '/blogg/' %}<a href="/blogg/">Blog</a>{% endif %}</nav>
-		{% if page.url == "/about/" %}<div class="post">{{ content }}</div>{% else %}{{ content }}{% endif %}
-	</div>
+	<a class="skip-link" href="#content">Skip to content</a>
+	<header class="site-header">
+		{% unless page.url == "/" %}<a class="site-name" href="/">{{ site.title }}</a>{% endunless %}
+		<nav aria-label="Main">
+			{% for item in site.menu %}<a href="{{ item.url }}"{% if page.url == item.url %} aria-current="page"{% elsif page.url contains item.url %} aria-current="true"{% endif %}>{{ item.title }}</a>
+			{% endfor %}
+		</nav>
+	</header>
+	<main id="content" class="{% if page.url == "/" %}hero{% elsif page.wide %}page page-wide{% else %}page{% endif %}">
+		{% if page.url == "/about/" %}<div class="prose about">{{ content }}</div>{% else %}{{ content }}{% endif %}
+	</main>
+	{% unless page.url == "/" %}<footer class="site-footer">{% include email.html %}</footer>{% endunless %}
+	<script>
+		document.querySelectorAll('[data-email]').forEach(text => {
+			const address = text.textContent.replace(' (at) ', '@');
+			const link = document.createElement('a');
+			link.href = 'mailto:' + address;
+			link.textContent = address;
+			link.className = text.className;
+			text.replaceWith(link);
+		});
+	</script>
 </body>
 </html>

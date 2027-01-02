@@ -5,17 +5,17 @@ wide: true
 ---
 <h1>Work</h1>
 {% assign projects = site.projects | sort: "order" %}
-<ul class="projects">
+<ul class="card-grid">
 {% for project in projects %}
 	<li>
-		<a href="{% if project.external != "" %}{{ project.external | escape }}{% else %}{{ project.url }}{% endif %}"{% if project.popup and project.external == "" %} data-popup="popup-{{ forloop.index }}"{% endif %}>
+		<a class="card" href="{% if project.external != "" %}{{ project.external | escape }}{% else %}{{ project.url }}{% endif %}"{% if project.popup and project.external == "" %} data-popup="popup-{{ forloop.index }}"{% endif %}>
 			<img src="{{ project.thumbnail }}" alt="">
 			<strong>{{ project.title | escape }}</strong>
 			<span>{{ project.summary | escape }}</span>
 		</a>
 		{% if project.popup and project.external == "" %}
-		<dialog id="popup-{{ forloop.index }}" class="post" aria-label="{{ project.title | escape }}">
-			<form method="dialog"><button>Close</button></form>
+		<dialog id="popup-{{ forloop.index }}" class="prose" aria-label="{{ project.title | escape }}">
+			<form method="dialog"><button class="button button-small">Close</button></form>
 			<h2>{{ project.title | escape }}</h2>
 			<img src="{{ project.thumbnail }}" alt="">
 			{{ project.content }}
