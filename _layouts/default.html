@@ -6,17 +6,17 @@
 	<title>{% if page.url == "/" %}{{ site.title }} – {{ page.title | escape }}{% else %}{{ page.title | escape }} – {{ site.title }}{% endif %}</title>
 	<meta name="description" content="{{ page.summary | default: site.description | escape }}">
 	{% if page.hidden %}<meta name="robots" content="noindex">{% endif %}
-	<meta name="theme-color" content="#fffdf0">
+	<meta name="theme-color" content="#ebebeb">
 	<link rel="icon" href="/self.webp" type="image/webp">
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=League+Spartan:wght@400;700;900&display=swap">
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap">
 	<link rel="stylesheet" href="/style.css">
 </head>
 <body>
 	<a class="skip-link" href="#content">Skip to content</a>
 	<header class="site-header">
-		<a class="wordmark" href="/"><strong>{{ site.title | replace: " ", " <br>" }}</strong><span>{{ site.tagline | escape }}</span></a>
+		<a class="wordmark" href="/"><strong>{{ site.title }}</strong><span>{{ site.tagline | escape }}</span></a>
 		<nav aria-label="Main">
 			{% for item in site.menu %}<a class="button" href="{{ item.url }}"{% if page.url == item.url %} aria-current="page"{% elsif item.section and page.url contains item.section %} aria-current="true"{% endif %}>{{ item.title }}</a>
 			{% endfor %}

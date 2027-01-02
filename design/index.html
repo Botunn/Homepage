@@ -21,16 +21,17 @@ hidden: true
 
 <section class="guide">
 	<h2>Principles</h2>
-	<p>Bold, clear and organized. The colours and the heavy letters carry the personality in the header, and the projects get the rest of the page. Square corners, no shadows.</p>
+	<p>Clear and organized. The site itself is grey, so the colour comes from the projects. Square corners, no shadows.</p>
 </section>
 
 <section class="guide">
 	<h2>Colour</h2>
 	<div class="swatches">
 		<div class="swatch"><i style="background: var(--paper)"></i><strong>paper</strong><br>Background</div>
-		<div class="swatch"><i style="background: var(--ink)"></i><strong>ink</strong><br>Text, footer, current page</div>
-		<div class="swatch"><i style="background: var(--red)"></i><strong>red</strong><br>The name and large areas, never small text</div>
-		<div class="swatch"><i style="background: var(--blue)"></i><strong>blue</strong><br>Buttons and links</div>
+		<div class="swatch"><i style="background: var(--panel)"></i><strong>panel</strong><br>Areas that stand out, such as Contact</div>
+		<div class="swatch"><i style="background: var(--dark)"></i><strong>dark</strong><br>Buttons, links, footer and the name</div>
+		<div class="swatch"><i style="background: var(--ink)"></i><strong>ink</strong><br>Text, buttons on hover and the current page</div>
+		<div class="swatch"><i style="background: var(--light)"></i><strong>light</strong><br>Text on dark</div>
 	</div>
 </section>
 
@@ -38,7 +39,7 @@ hidden: true
 	<h2>Type</h2>
 	{% assign sizes = "title,heading,large,body,small" | split: "," %}
 	{% assign uses = "Page titles and project names,Sections,Introductions and roles,Running text,Dates and footer" | split: "," %}
-	{% for size in sizes %}<div><span class="meta">{{ size }}: {{ uses[forloop.index0] }}</span><div class="sample" style="font-size: var(--text-{{ size }});{% if forloop.index < 3 %} font-family: var(--font-heading); font-weight: var(--weight-heading){% endif %}">Designer and artist</div></div>
+	{% for size in sizes %}<div><span class="meta">{{ size }}: {{ uses[forloop.index0] }}</span><div class="sample" style="font-size: var(--text-{{ size }});{% if forloop.index < 3 %} font-weight: var(--weight-heading){% endif %}">Designer and artist</div></div>
 	{% endfor %}
 </section>
 

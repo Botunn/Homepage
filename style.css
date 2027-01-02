@@ -4,21 +4,15 @@
 /* 1 Tokens: change a value here and the whole site follows */
 :root {
 	/* Colour */
-	--paper: #fffdf0;
-	--ink: #12121e;
-	--red: #f22931; /* only for large areas and the name */
-	--blue: #235bae; /* things you can click */
-
-	/* What the colours are used for */
-	--name-background: var(--red);
-	--name-text: var(--paper);
-	--button: var(--blue);
-	--button-active: var(--ink); /* hover and current page */
+	--paper: #ebebeb;
+	--panel: #d9d9d9; /* areas that stand out from the page */
+	--ink: #1d1d21; /* text, and buttons on hover */
+	--dark: #35353b; /* buttons, footer and the name */
+	--light: #fff; /* text on dark */
 
 	/* Type */
-	--font-text: 'Inter', system-ui, sans-serif;
-	--font-heading: 'League Spartan', 'Inter', system-ui, sans-serif;
-	--weight-heading: 700;
+	--font: 'Inter', system-ui, sans-serif;
+	--weight-heading: 600;
 	--text-small: 1rem;
 	--text-body: 1.125rem;
 	--text-large: clamp(1.25rem, 1rem + 1vw, 2rem);
@@ -53,7 +47,7 @@ body {
 	min-height: 100svh;
 	background: var(--paper);
 	color: var(--ink);
-	font: 400 var(--text-body)/1.55 var(--font-text);
+	font: 400 var(--text-body)/1.55 var(--font);
 	overflow-wrap: break-word;
 }
 
@@ -66,11 +60,11 @@ main, .site-header {
 
 main { flex: 1; padding-bottom: var(--space-5); }
 img { display: block; max-width: 100%; height: auto; }
-a { color: var(--button); text-underline-offset: 0.2em; }
-a:hover { color: var(--button-active); }
-:focus-visible { outline: 3px solid var(--button-active); outline-offset: 3px; }
+a { color: var(--dark); text-underline-offset: 0.2em; }
+a:hover { color: var(--ink); }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 
-h1, h2, h3 { font-family: var(--font-heading); font-weight: var(--weight-heading); line-height: 1.1; text-wrap: balance; }
+h1, h2, h3 { font-weight: var(--weight-heading); line-height: 1.1; text-wrap: balance; }
 h1 { font-size: var(--text-title); }
 h2 { font-size: var(--text-heading); }
 h3 { font-size: 1.375rem; }
@@ -85,18 +79,18 @@ h3 { font-size: 1.375rem; }
 	padding-block: var(--space-3);
 }
 
+/* The line under the header is as wide as the content */
+.site-header::after { content: ""; flex-basis: 100%; margin-top: var(--space-2); border-top: var(--line); }
+
 .site-header nav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-2); flex: 0 1 44rem; }
 
-.wordmark { color: var(--ink); text-decoration: none; }
+.wordmark { color: var(--dark); text-decoration: none; }
 .wordmark strong {
 	display: block;
-	padding: 0.35em 0.4em 0.2em;
-	background: var(--name-background);
-	color: var(--name-text);
-	font: 900 2.75rem/0.92 var(--font-heading);
+	font: var(--weight-heading) clamp(1.5rem, 1rem + 2.4vw, 2.5rem)/1.1 var(--font);
 	text-transform: uppercase;
 }
-.wordmark span { display: block; margin-top: var(--space-1); font: 400 1.375rem/1.2 var(--font-heading); }
+.wordmark span { display: block; font: 400 clamp(1.125rem, 1rem + 0.8vw, 1.75rem)/1.3 var(--font); }
 
 .site-footer {
 	display: flex;
@@ -104,28 +98,28 @@ h3 { font-size: 1.375rem; }
 	justify-content: space-between;
 	gap: var(--space-1) var(--space-3);
 	padding: var(--space-3) var(--gutter);
-	background: var(--ink);
-	color: var(--paper);
+	background: var(--dark);
+	color: var(--light);
 	font-size: var(--text-small);
 }
 .site-footer a { color: inherit; }
 
-.skip-link { position: absolute; left: -999rem; padding: var(--space-2); background: var(--ink); color: var(--paper); }
-.skip-link:focus { left: 0; z-index: 1; color: var(--paper); }
+.skip-link { position: absolute; left: -999rem; padding: var(--space-2); background: var(--dark); color: var(--light); }
+.skip-link:focus { left: 0; z-index: 1; color: var(--light); }
 
 /* 4 Components */
 .button {
 	display: inline-block;
 	padding: 0.7rem 1.5rem;
-	background: var(--button);
-	color: var(--paper);
+	background: var(--dark);
+	color: var(--light);
 	border: 0;
-	font: 600 1.125rem/1.4 var(--font-text);
+	font: 600 1.125rem/1.4 var(--font);
 	text-align: center;
 	text-decoration: none;
 	cursor: pointer;
 }
-.button:hover, .button[aria-current] { background: var(--button-active); color: var(--paper); }
+.button:hover, .button[aria-current] { background: var(--ink); color: var(--light); }
 
 .page-title { padding-block: var(--space-4) var(--space-3); text-align: center; }
 .details { margin-top: var(--space-1); }
@@ -152,13 +146,13 @@ h3 { font-size: 1.375rem; }
 	flex-direction: column;
 	justify-content: flex-end;
 	padding: clamp(1rem, 2vw, 2rem);
-	background: linear-gradient(transparent, rgb(18 18 30 / 0.9) 75%);
+	background: linear-gradient(transparent, rgb(29 29 33 / 0.9) 75%);
 	color: #fff;
 }
-.card-text strong { font: var(--weight-heading) var(--text-title)/1.05 var(--font-heading); }
+.card-text strong { font: var(--weight-heading) var(--text-title)/1.05 var(--font); }
 
 @media (hover: hover) {
-	.card-text { background: rgb(18 18 30 / 0.75); opacity: 0; transition: opacity 0.15s; }
+	.card-text { background: rgb(29 29 33 / 0.75); opacity: 0; transition: opacity 0.15s; }
 	.card:is(:hover, :focus-visible) .card-text { opacity: 1; }
 }
 
@@ -171,12 +165,12 @@ dialog {
 	color: var(--ink);
 	border: 0;
 }
-dialog::backdrop { background: rgb(18 18 30 / 0.75); }
+dialog::backdrop { background: rgb(29 29 33 / 0.75); }
 dialog form { text-align: right; }
 
 .post-list { padding: 0; list-style: none; }
 .post-list li + li { margin-top: var(--space-3); }
-.post-list a { font: var(--weight-heading) var(--text-heading)/1.2 var(--font-heading); }
+.post-list a { font: var(--weight-heading) var(--text-heading)/1.2 var(--font); }
 
 /* Running text from Obsidian: blog posts, projects and About */
 .prose > * + :is(p, ul, ol, blockquote, pre, table, img) { margin-top: 1.25rem; }
@@ -184,7 +178,7 @@ dialog form { text-align: right; }
 .prose > * + h3 { margin-top: var(--space-3); }
 .prose > :is(h2, h3) + p { margin-top: var(--space-1); }
 .prose pre { overflow-x: auto; padding: var(--space-2); border: var(--line); font-size: var(--text-small); }
-.prose blockquote { padding-left: var(--space-2); border-left: 0.5rem solid var(--name-background); }
+.prose blockquote { padding-left: var(--space-2); border-left: 0.5rem solid var(--dark); }
 .prose :is(th, td) { padding: 0.25rem 0.75rem 0.25rem 0; text-align: left; }
 
 /* Work experience: on About, the line under each ### heading is the dates */
@@ -226,19 +220,15 @@ dialog form { text-align: right; }
 .images img + img { margin-top: var(--space-3); }
 .split-about { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); max-width: 72rem; gap: var(--space-4); }
 
-.contact { max-width: 72rem; margin: var(--space-5) auto 0; padding: var(--space-4) var(--space-3); background: var(--name-background); color: var(--ink); text-align: center; }
+.contact { max-width: 72rem; margin: var(--space-5) auto 0; padding: var(--space-4) var(--space-3); background: var(--panel); text-align: center; }
 .contact h2 { font-size: var(--text-title); }
 .contact p { margin-top: var(--space-2); font-weight: 600; }
-.contact .button { background: var(--ink); }
-.contact .button:hover { background: var(--paper); color: var(--ink); }
 
 /* Small screens */
 @media (max-width: 56rem) {
 	.site-header { padding-block: var(--space-2); }
 	.site-header nav { flex-basis: 100%; gap: var(--space-1); }
 	.site-header .button { padding-inline: 0.5rem; }
-	.wordmark strong { font-size: 2rem; }
-	.wordmark span { font-size: 1.125rem; }
 	.page-title { padding-block: var(--space-3) var(--space-2); }
 	.split { grid-template-columns: minmax(0, 1fr); }
 	.split .images { order: 0; }
