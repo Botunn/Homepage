@@ -191,11 +191,7 @@ dialog form { text-align: right; }
 /* 5 Page layouts */
 .narrow { max-width: var(--width-text); margin-inline: auto; }
 
-.portrait {
-	filter: grayscale(1) contrast(2); /* turns the image's own background white... */
-	mix-blend-mode: multiply; /* ...so that multiply hides it */
-}
-
+/* The portrait is portrait.svg, traced from self.webp (still used as tab icon) */
 .intro {
 	display: flex;
 	align-items: center;
