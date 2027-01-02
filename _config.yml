@@ -5,17 +5,21 @@ exclude:
   - publish.py
   - publicera.cmd
   - README.md
+# To open the site: set under_construction to false here and output to true below.
+# Until then every page but the home page and published blog posts shows a short message,
+# and projects get no pages of their own. Publishing from Obsidian does not change this.
+under_construction: true
 collections:
   projects:
-    output: true
+    output: false
     permalink: /work/:name/
 description: Anders Theallder is a Swedish designer and artist, currently working with UI, UX and graphic design at Avalanche Studios.
 header_name: Anders Bo Theallder
 tagline: Designer & Artist
 # The menu on every page. "section" marks the item as current on all pages under that address.
 menu:
-  - { title: Work, url: /, section: /work/ }
+  - { title: Work, url: /work/, section: /work/ }
   - { title: About, url: /about/, section: /about/ }
-  - { title: Contact, url: "/about/#contact" }
+  - { title: Contact, url: /contact/, section: /contact/ }
 # Shown next to the email address, for example  - { title: Bluesky, url: "https://..." }
 social: []

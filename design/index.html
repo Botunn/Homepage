@@ -52,7 +52,7 @@ hidden: true
 
 <section class="guide">
 	<h2>Buttons and links</h2>
-	<p><a class="button" href="#content">Button</a> <a class="button" href="#content" aria-current="true">Current page</a> <a class="button" href="/#work">← Back</a></p>
+	<p><a class="button" href="#content">Button</a> <a class="button" href="#content" aria-current="true">Current page</a> <a class="button" href="/work/">← Back</a></p>
 	<p>Running text with <a href="#content">a link</a> in it.</p>
 </section>
 
@@ -60,7 +60,7 @@ hidden: true
 	<h2>Project cards</h2>
 	<p>Point at a card to see its name, role and studio. On touch screens the text always shows. A card opens a popup, its own page or another site, and the note’s settings in Obsidian decide which.</p>
 	<ul class="card-grid">
-		{% for n in (1..2) %}<li><a class="card" href="/#work"><img src="/self.webp" alt=""><span class="card-text"{% if n == 2 %} style="opacity: 1"{% endif %}><strong>Project name</strong><span class="role">Role</span><span class="studio">Studio</span></span></a></li>
+		{% for n in (1..2) %}<li><a class="card" href="/work/"><img src="/self.webp" alt=""><span class="card-text"{% if n == 2 %} style="opacity: 1"{% endif %}><strong>Project name</strong><span class="role">Role</span><span class="studio">Studio</span></span></a></li>
 		{% endfor %}
 	</ul>
 </section>
@@ -89,9 +89,10 @@ hidden: true
 	<h2>Page types</h2>
 	<div class="prose" style="max-width: var(--width-text)">
 		<ul>
-			<li><a href="/">Work</a>: the start page, with a short introduction and all projects</li>
+			<li><a href="/">Home</a>: portrait and a short introduction</li>
+			<li><a href="/work/">Work</a>: all projects as cards</li>
 			<li>Project: images to the left and text to the right</li>
-			<li><a href="/about/">About</a>: portrait, text and work experience, with <a href="/about/#contact">Contact</a> at the end</li>
+			<li><a href="/about/">About</a>: portrait, text and work experience, with <a href="/contact/">Contact</a> at the end</li>
 			<li><a href="/blogg/">Blog</a>: linked from the footer</li>
 		</ul>
 	</div>

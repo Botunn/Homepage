@@ -4,8 +4,4 @@
 	<img class="portrait" src="/self.webp" alt="Line-drawn portrait of Anders, with glasses and swept-back hair" width="512" height="512">
 	<div class="prose about">{{ content | split: "</h1>" | last }}</div>
 </div>
-<section id="contact" class="contact">
-	<h2>Let’s get in touch!</h2>
-	<p>The easiest way to contact me is to send an email.</p>
-	<p>{% include email.html class="button" %}{% for link in site.social %} <a class="button" href="{{ link.url }}">{{ link.title }}</a>{% endfor %}</p>
-</section>
+{% include contact.html %}

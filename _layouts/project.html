@@ -11,7 +11,7 @@ layout: default
 	{% assign images = images | append: "<p><img" | append: close %}{% assign text = text | append: rest %}
 {% endfor %}
 <article>
-	<a class="button back" href="/#work">← Back</a>
+	<a class="button back" href="/work/">← Back</a>
 	<header class="page-title">
 		<h1>{{ page.title | escape }}</h1>
 		<p class="details">{% include details.html project=page %}</p>

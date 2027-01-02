@@ -22,8 +22,12 @@
 			{% endfor %}
 		</nav>
 	</header>
-	<main id="content">
-		{% if page.url == "/about/" %}{% include about.html %}{% else %}{{ content }}{% endif %}
+	{% comment %} See under_construction in _config.yml {% endcomment %}
+	{% assign closed = site.under_construction %}
+	{% if page.url == "/" or page.layout == "post" %}{% assign closed = false %}{% endif %}
+	{% if page.url == "/blogg/" and site.posts.size > 0 %}{% assign closed = false %}{% endif %}
+	<main id="content"{% if page.url == "/" %} class="home"{% endif %}>
+		{% if closed %}<div class="page-title"><h1>{{ page.title | escape }}</h1><p class="lead">This page is under construction. Please come back soon!</p></div>{% elsif page.url == "/about/" %}{% include about.html %}{% else %}{{ content }}{% endif %}
 	</main>
 	<footer class="site-footer">
 		<span>Copyright {{ site.time | date: "%Y" }} {{ site.title }}</span>
